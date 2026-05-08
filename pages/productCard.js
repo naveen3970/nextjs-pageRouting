@@ -1,26 +1,32 @@
 import Link from "next/link";
 
-function ProductCard({ product }){
-     return (
-        
-        <div className="shadow-lg rounded-lg p-5 shadow-blue-400 transition duration-500 hover:scale-105">
+function ProductCard({ data }) {
+  return (
 
-    <div  className="text-center">
-        <Link href={`/product/${product.id}`}>
-        <img src={product.images} className="rounded-lg"/>
+    <div className="shadow-lg rounded-lg p-2 shadow-blue-400 w-[210px] ">
 
-        </Link>
-      <div className="font-bold">{product.title}</div>
-      
-      <p>
-        <span>
-           
-        {product.description.length>30?`${product.description.slice(0,30)}...`:product.description}
-        </span>
+
+      <Link href={`/product/${data.id}`}>
+        <div className="text-center ">
+
+          <img src={data.images} className="rounded-lg object-fill w-[200px] h-[200px] bg-gray-300" />
+        </div>
+      </Link>
+
+      <div>
+        <div className="font-bold">{data.title.length > 15 ? `${data.title.slice(0, 15)}...` : data.title}
+
+        </div>
+
+        <p>
+          <span>
+
+            {data.description.length > 20 ? `${data.description.slice(0, 20)}...` : data.description}
+          </span>
         </p>
-      <span>Price:${product.price}</span>
-    </div>
+        <span>Price:${data.price}</span>
 
+      </div >
     </div>
   );
 }
