@@ -35,39 +35,53 @@ export default function User({ errorCode, user }) {
         router.push("/cart");
     }
 
-    return (
-        <div className="container-div h-[89vh] flex justify-center items-center bg-gray-300">
-            <div className="flex flex-col md:flex-row justify-center items-center shadow-lg shadow-blue-400 max-w-2xl mx-auto rounded-tr-4xl rounded-bl-4xl overflow-hidden bg-blue-100 p-6 gap-6 ">
-                <div className="flex flex-col ">
-            
-                    <img src={user.images[0]} alt={user.title} className="rounded-lg max-w-xs" />
-                </div>
-                <div className="flex flex-col items-center md:items-start text-center md:text-left">
-                    <h2 className="text-2xl font-bold text-gray-800">
-                        {user.title}
-                    </h2>
-                    <p className="text-sm text-gray-500 my-2">
-                        {user.description}
-                    </p>
-                    <div className='flex gap-41 items-center'>
-                        <div className="text-lg font-semibold text-green-600">
-                            Price: ${user.price}
-                        </div>
-                        <button 
-                            onClick={handleAddCart} 
-                            className="bg-blue-600 text-white  p-1 rounded-lg hover:bg-blue-700 transition"
-                        >
-                            Add to cart
-                        </button>
-                        <button 
-                            onClick={handleAddCart} 
-                            className="bg-orange-600 text-white p-1 rounded-lg hover:bg-orange-400 transition"
-                        >
-                            Buy Now
-                        </button>
-                    </div>
-                </div>
-            </div>
+     return (
+    <div className="w-[97vw] min-h-screen flex justify-center items-center p-6">
+
+      <div className="flex flex-col md:flex-row gap-8 bg-gray-200 p-6 rounded-xl shadow-lg max-w-4xl">
+
+     
+        <div className="flex justify-center items-center w-full md:w-1/2">
+          <img
+            src={user.images}
+            alt={user.title}
+            className="h-72 object-contain bg-white p-4 rounded-lg"
+          />
         </div>
-    );
+
+  
+        <div className="flex flex-col justify-center w-full md:w-1/2">
+
+          <h1 className="text-2xl font-bold text-gray-800">
+            {user.title}
+          </h1>
+
+          <p className="text-gray-600 mt-4">
+            {user.description}
+          </p>
+
+          <h2 className="text-2xl font-semibold text-green-600 mt-4">
+            ${user.price}
+          </h2>
+
+          <div className="flex gap-4 mt-6">
+
+
+          
+            <button
+              onClick={handleAddCart}
+              className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg"
+            >
+              Add To Cart
+            </button>
+           
+              <button className="bg-orange-500 hover:bg-orange-600 text-white px-5 py-2 rounded-lg">
+                Go To Cart
+              </button>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 }

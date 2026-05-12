@@ -1,7 +1,7 @@
 import Error from './error';
 import ProductCard from "./productCard";
 export async function getServerSideProps() {
-const res=await fetch(" https://api.escuelajs.co/api/v1/products?offset=0&limit=30") 
+const res=await fetch(" http://localhost:3001/api/route") 
  const errorCode = res.ok ? false : res.status
 
 const data = await res.json();
