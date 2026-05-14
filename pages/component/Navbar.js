@@ -11,7 +11,7 @@ function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
 
     return (<>
-        <nav className="bg-blue-200 shadow-md p-4 border-b border-default sticky w-full top-0 z-9999999">
+        <nav className="bg-pink-200 shadow-md p-4 border-b border-default sticky w-full top-0 z-9999999">
             <div className="flex justify-between items-center">
                 <div className="font-bold text-xl">
                     App Routing Demo
@@ -31,17 +31,17 @@ function Navbar() {
           ${isOpen ? "flex absolute top-16 left-0 w-full bg-blue-400 p-4 border-b" : "hidden"}`}>
 
                     <Link
-                        href="/"
+                        href="/home"
                         className={pathname === '/' ? 'text-blue-600 font-bold' : 'text-gray-500'}
                     >
                         Home
                     </Link>
-                    <Link
+                    {/* <Link
                         href="/dashboard"
                         className={pathname === '/dashboard' ? 'text-blue-600 font-bold' : 'text-gray-500'}
                     >
                         dashboard
-                    </Link>
+                    </Link> */}
                     <Link
                         href="/product"
                         className={pathname === '/product' ? 'text-blue-600 font-bold' : 'text-gray-500'}
